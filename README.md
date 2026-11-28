@@ -48,7 +48,7 @@ droid plugin marketplace update factory-toolkit
 
 The first time you submit, the skill walks Droid through signing in. On macOS and Linux it can import your `__Secure-guild_session` cookie from Chrome, Brave, Edge, Arc (macOS), or Chromium; anywhere else you paste it once. Details are in the [skill](skills/factory-guild-submit/SKILL.md#one-time-auth).
 
-If you already installed either skill on its own (for example with `npx skills add`), remove that copy so Droid doesn't see two skills with the same name.
+If you already installed either skill on its own (for example with `npx skills add`), remove that copy. A personal skill with the same name takes precedence over the plugin's, so you would keep running the old version.
 
 ## Project Structure
 
