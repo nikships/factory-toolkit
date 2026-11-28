@@ -1,0 +1,18 @@
+{
+  "name": "factory-toolkit",
+  "description": "Droid plugins for building in the Factory design language and logging work to the Factory Guild",
+  "owner": {
+    "name": "nikships",
+    "url": "https://github.com/nikships"
+  },
+  "plugins": [
+    {
+      "name": "factory-toolkit",
+      "source": "./",
+      "description": "Factory (Droid) design language and brand kit, plus a Factory Guild contribution submitter",
+      "category": "productivity",
+      "homepage": "https://github.com/nikships/factory-toolkit",
+      "tags": ["factory", "design", "brand", "guild", "skills"]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "factory-toolkit",
+  "description": "Factory (Droid) design language and brand kit, plus a Factory Guild contribution submitter",
+  "version": "1.0.0",
+  "author": {
+    "name": "nikships",
+    "url": "https://github.com/nikships"
+  },
+  "homepage": "https://github.com/nikships/factory-toolkit",
+  "repository": "https://github.com/nikships/factory-toolkit",
+  "license": "MIT",
+  "keywords": ["factory", "droid", "design", "brand-kit", "guild", "skills"]
+}
