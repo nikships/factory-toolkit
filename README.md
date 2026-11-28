@@ -62,8 +62,7 @@ factory-toolkit/
 │   ├── banner.png              README banner
 │   └── social-preview.png      GitHub social preview (1280x640)
 ├── scripts/
-│   ├── banner.py               Composites the banners from the art, official lockup, and Geist type
-│   └── sync-skills.sh          Pulls the latest skills from their source repos
+│   └── banner.py               Composites the banners from the art, official lockup, and Geist type
 ├── skills/
 │   ├── factory-design/         Design rules, tokens, logos, references
 │   └── factory-guild-submit/   Skill instructions and scripts/guild.mjs
@@ -83,15 +82,9 @@ factory-toolkit/
 | [`skills/factory-guild-submit/scripts/guild.mjs`](skills/factory-guild-submit/scripts/guild.mjs) | The Guild CLI (`auth`, `submit`, `withdraw`) |
 | [Droid plugin docs](https://docs.factory.com/harness/plugins) | How Droid plugins and marketplaces work |
 
-## Keeping the skills in sync
+## Rebuilding the banners
 
-The skills are copied from their source repos, [nikships/factory-design](https://github.com/nikships/factory-design) and [nikships/factory-guild-submit](https://github.com/nikships/factory-guild-submit). Change them there, then refresh this repo:
-
-```bash
-scripts/sync-skills.sh
-```
-
-To rebuild the banners after editing `scripts/banner.py` (add `--layout social` for the social preview) (fonts: Geist from the [`geist`](https://www.npmjs.com/package/geist) npm package, Geist Mono from any Geist Mono build):
+After editing `scripts/banner.py`, rebuild the README banner with the command below. Add `--layout social` to rebuild the social preview. Geist comes from the [`geist`](https://www.npmjs.com/package/geist) npm package, and Geist Mono from any Geist Mono build.
 
 ```bash
 uv run --with pillow python scripts/banner.py \
@@ -101,7 +94,7 @@ uv run --with pillow python scripts/banner.py \
 
 ## Contributing
 
-Issues and pull requests are welcome. Skill changes belong in the source repos above, so they reach both standalone and plugin users.
+Issues and pull requests are welcome. This repo is the source of truth for both skills, so send changes here.
 
 <a href="https://github.com/nikships/factory-toolkit/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=nikships/factory-toolkit" />
