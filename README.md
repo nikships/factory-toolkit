@@ -59,9 +59,10 @@ factory-toolkit/
 │   └── plugin.json             Plugin metadata
 ├── assets/
 │   ├── banner-art.png          AI-generated art panel used in the banner
-│   └── banner.png              README banner
+│   ├── banner.png              README banner
+│   └── social-preview.png      GitHub social preview (1280x640)
 ├── scripts/
-│   ├── banner.py               Composites the banner from the art, official lockup, and Geist type
+│   ├── banner.py               Composites the banners from the art, official lockup, and Geist type
 │   └── sync-skills.sh          Pulls the latest skills from their source repos
 ├── skills/
 │   ├── factory-design/         Design rules, tokens, logos, references
@@ -90,7 +91,7 @@ The skills are copied from their source repos, [nikships/factory-design](https:/
 scripts/sync-skills.sh
 ```
 
-To rebuild the banner after editing `scripts/banner.py` (fonts: Geist from the [`geist`](https://www.npmjs.com/package/geist) npm package, Geist Mono from any Geist Mono build):
+To rebuild the banners after editing `scripts/banner.py` (add `--layout social` for the social preview) (fonts: Geist from the [`geist`](https://www.npmjs.com/package/geist) npm package, Geist Mono from any Geist Mono build):
 
 ```bash
 uv run --with pillow python scripts/banner.py \

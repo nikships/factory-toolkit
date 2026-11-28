@@ -1,7 +1,10 @@
-"""Composite the README banner: AI-generated art panel + official Factory lockup + type.
+"""Composite the banners: AI-generated art panel + official Factory lockup + type.
+
+--layout readme   1600x640 README banner, saved at 2x (assets/banner.png)
+--layout social   1280x640 GitHub social preview, saved at 1x (assets/social-preview.png)
 
 Usage:
-  uv run --with pillow python scripts/banner.py \
+  uv run --with pillow python scripts/banner.py [--layout social] \
     --sans Geist-Medium.ttf --sans-regular Geist-Regular.ttf \
     --mono GeistMonoNerdFontMono-Medium.otf --mono-bold GeistMonoNerdFontMono-SemiBold.otf
 """
@@ -11,9 +14,20 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-S = 2  # render at 2x: 3200x1280
-W, H = 1600, 640
-SPLIT = W - H  # square art panel on the right
+S = 2  # always render at 2x
+LAYOUTS = {
+    "readme": dict(
+        W=1600, H=640, scale_out=2, out="assets/banner.png", head_px=58, line_h=68,
+        sub=["The Factory design language and Guild submitter, in one Droid install."],
+        tags=["DESIGN LANGUAGE", "BRAND KIT", "TOKENS", "GUILD SUBMIT", "CLI"],
+    ),
+    # GitHub recommends 1280x640 and under 1 MB for social previews.
+    "social": dict(
+        W=1280, H=640, scale_out=1, out="assets/social-preview.png", head_px=50, line_h=60,
+        sub=["The Factory design language and Guild", "submitter, in one Droid install."],
+        tags=["DESIGN LANGUAGE", "BRAND KIT", "GUILD SUBMIT"],
+    ),
+}
 
 BASE = (2, 2, 2)
 TEXT = (238, 238, 238)
@@ -30,13 +44,17 @@ BORDER = mix(0.09)
 BORDER_STRONG = mix(0.18)
 
 ap = argparse.ArgumentParser()
+ap.add_argument("--layout", choices=LAYOUTS, default="readme")
 ap.add_argument("--art", default=str(ROOT / "assets/banner-art.png"))
 ap.add_argument("--sans", required=True)
 ap.add_argument("--sans-regular", required=True)
 ap.add_argument("--mono", required=True)
 ap.add_argument("--mono-bold", required=True)
-ap.add_argument("--out", default=str(ROOT / "assets/banner.png"))
+ap.add_argument("--out")
 args = ap.parse_args()
+L = LAYOUTS[args.layout]
+W, H = L["W"], L["H"]
+SPLIT = W - H  # square art panel on the right
 
 
 def font(path, px):
@@ -86,21 +104,24 @@ y = 196
 x2 = tracked(d, (MX, y), "01", mono_eb, ORANGE, 1.6)
 tracked(d, (x2 / S + 14, y), "FACTORY TOOLKIT", mono_eb, TEXT_2, 1.6)
 
-head = font(args.sans, 58)
+head = font(args.sans, L["head_px"])
 for i, line in enumerate(["Build like Factory.", "Ship it to the Guild."]):
-    d.text((MX * S, (y + 36 + i * 68) * S), line, font=head, fill=TEXT)
+    d.text((MX * S, (y + 36 + i * L["line_h"]) * S), line, font=head, fill=TEXT)
 
 sub = font(args.sans_regular, 20)
-d.text((MX * S, 396 * S), "The Factory design language and Guild submitter, in one Droid install.",
-       font=sub, fill=TEXT_2)
+for i, line in enumerate(L["sub"]):
+    d.text((MX * S, (396 + i * 30) * S), line, font=sub, fill=TEXT_2)
 
 x, ty, th, pad = MX, 520, 32, 14
-for tag in ["DESIGN LANGUAGE", "BRAND KIT", "TOKENS", "GUILD SUBMIT", "CLI"]:
+for tag in L["tags"]:
     tw = tracked_width(tag, mono_sm, 1.2) / S
     box = [x * S, ty * S, (x + tw + 2 * pad) * S, (ty + th) * S]
     d.rounded_rectangle(box, radius=3 * S, outline=BORDER_STRONG, width=S, fill=BASE)
     tracked(d, (x + pad, ty + 9), tag, mono_sm, TEXT, 1.2)
     x += tw + 2 * pad + 10
 
-img.save(args.out, optimize=True)
-print(args.out, img.size)
+if L["scale_out"] != S:
+    img = img.resize((W * L["scale_out"], H * L["scale_out"]), Image.LANCZOS)
+out = args.out or str(ROOT / L["out"])
+img.save(out, optimize=True)
+print(out, img.size)
